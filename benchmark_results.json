@@ -1,0 +1,128 @@
+{
+  "How does the system handle peak load?": {
+    "strategy_a": {
+      "raw_query": "How does the system handle peak load?",
+      "results": [
+        {
+          "chunk_id": "doc2",
+          "title": "Handling Peak Load",
+          "score": 0.6675
+        },
+        {
+          "chunk_id": "doc1",
+          "title": "System Architecture Overview",
+          "score": 0.3043
+        },
+        {
+          "chunk_id": "doc6",
+          "title": "Fault Tolerance and Circuit Breakers",
+          "score": 0.2848
+        }
+      ]
+    },
+    "strategy_b": {
+      "expanded_query": "Rewrite and expand the following query with relevant technical keywords for a semantic search engine:\\nQuery: How does the system handle peak load?\\nExpanded query: (Related technical concepts: peak load high traffic scaling autoscaling horizontal scaling load balancer throughput)",
+      "results": [
+        {
+          "chunk_id": "doc2",
+          "title": "Handling Peak Load",
+          "score": 0.4268
+        },
+        {
+          "chunk_id": "doc3",
+          "title": "Caching Strategy",
+          "score": 0.3503
+        },
+        {
+          "chunk_id": "doc5",
+          "title": "API Rate Limiting",
+          "score": 0.2774
+        }
+      ]
+    }
+  },
+  "What strategies are used for data consistency across services?": {
+    "strategy_a": {
+      "raw_query": "What strategies are used for data consistency across services?",
+      "results": [
+        {
+          "chunk_id": "doc9",
+          "title": "Data Consistency Across Services",
+          "score": 0.7004
+        },
+        {
+          "chunk_id": "doc4",
+          "title": "Database Sharding and Replication",
+          "score": 0.4487
+        },
+        {
+          "chunk_id": "doc3",
+          "title": "Caching Strategy",
+          "score": 0.408
+        }
+      ]
+    },
+    "strategy_b": {
+      "expanded_query": "Rewrite and expand the following query with relevant technical keywords for a semantic search engine:\\nQuery: What strategies are used for data consistency across services?\\nExpanded query: (Related technical concepts: data consistency distributed transactions saga pattern two phase commit eventual consistency locking)",
+      "results": [
+        {
+          "chunk_id": "doc9",
+          "title": "Data Consistency Across Services",
+          "score": 0.4717
+        },
+        {
+          "chunk_id": "doc3",
+          "title": "Caching Strategy",
+          "score": 0.3832
+        },
+        {
+          "chunk_id": "doc4",
+          "title": "Database Sharding and Replication",
+          "score": 0.3359
+        }
+      ]
+    }
+  },
+  "How is the system monitored for failures and performance degradation?": {
+    "strategy_a": {
+      "raw_query": "How is the system monitored for failures and performance degradation?",
+      "results": [
+        {
+          "chunk_id": "doc7",
+          "title": "Monitoring and Observability",
+          "score": 0.5054
+        },
+        {
+          "chunk_id": "doc6",
+          "title": "Fault Tolerance and Circuit Breakers",
+          "score": 0.4591
+        },
+        {
+          "chunk_id": "doc1",
+          "title": "System Architecture Overview",
+          "score": 0.3345
+        }
+      ]
+    },
+    "strategy_b": {
+      "expanded_query": "Rewrite and expand the following query with relevant technical keywords for a semantic search engine:\\nQuery: How is the system monitored for failures and performance degradation?\\nExpanded query: (Related technical concepts: failures fault tolerance circuit breaker retry fallback cascading failures resilience)",
+      "results": [
+        {
+          "chunk_id": "doc6",
+          "title": "Fault Tolerance and Circuit Breakers",
+          "score": 0.3836
+        },
+        {
+          "chunk_id": "doc3",
+          "title": "Caching Strategy",
+          "score": 0.3269
+        },
+        {
+          "chunk_id": "doc4",
+          "title": "Database Sharding and Replication",
+          "score": 0.248
+        }
+      ]
+    }
+  }
+}

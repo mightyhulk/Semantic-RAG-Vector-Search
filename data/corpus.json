@@ -1,0 +1,52 @@
+[
+  {
+    "id": "doc1",
+    "title": "System Architecture Overview",
+    "content": "The platform is built on a microservices architecture to ensure scalability and maintainability. It employs an API gateway to route external requests to internal services. The core services include user authentication, payment processing, and inventory management, which communicate asynchronously via an event bus using Apache Kafka."
+  },
+  {
+    "id": "doc2",
+    "title": "Handling Peak Load",
+    "content": "To handle peak load effectively, the system utilizes auto-scaling groups across multiple availability zones. We employ horizontal scaling to add more instances of stateless services dynamically when CPU utilization crosses 75%. A global load balancer distributes incoming traffic, ensuring no single server becomes a bottleneck."
+  },
+  {
+    "id": "doc3",
+    "title": "Caching Strategy",
+    "content": "A multi-layered caching strategy is implemented using Redis. Frequently accessed data, such as user profiles and product catalogs, are cached at the edge. We use a Cache-Aside pattern where the application first checks the cache; if a miss occurs, it queries the primary database and then populates the cache with a time-to-live (TTL) of 15 minutes."
+  },
+  {
+    "id": "doc4",
+    "title": "Database Sharding and Replication",
+    "content": "The primary relational database is horizontally partitioned (sharded) based on user ID to distribute the read and write workload. Additionally, we maintain asynchronous read replicas to offload reporting and analytics queries, ensuring the master nodes are dedicated to write operations."
+  },
+  {
+    "id": "doc5",
+    "title": "API Rate Limiting",
+    "content": "To protect internal services from abuse and denial-of-service attacks, strict rate limiting is enforced at the API Gateway level. We use a token bucket algorithm to allow a maximum of 100 requests per minute per user. Requests exceeding this threshold receive a 429 Too Many Requests HTTP response."
+  },
+  {
+    "id": "doc6",
+    "title": "Fault Tolerance and Circuit Breakers",
+    "content": "Fault tolerance is built-in using the Circuit Breaker pattern. If a downstream service fails repeatedly, the circuit trips, and the system returns a fallback response or cached data rather than waiting for timeouts. This prevents cascading failures across the microservices ecosystem."
+  },
+  {
+    "id": "doc7",
+    "title": "Monitoring and Observability",
+    "content": "Comprehensive monitoring and observability are achieved using Prometheus and Grafana. Every service exports metrics such as request latency, error rates, and resource utilization. Distributed tracing via OpenTelemetry allows us to track requests across the entire microservices chain, making debugging performance degradation straightforward."
+  },
+  {
+    "id": "doc8",
+    "title": "CI/CD Deployment Pipelines",
+    "content": "We use a robust CI/CD pipeline orchestrated by GitHub Actions. Every commit triggers automated unit and integration tests. Deployments to production follow a blue-green deployment strategy, ensuring zero downtime. If metrics indicate a problem after deployment, an automated rollback is triggered within minutes."
+  },
+  {
+    "id": "doc9",
+    "title": "Data Consistency Across Services",
+    "content": "Maintaining data consistency in a distributed system is challenging. We rely on the Saga pattern for distributed transactions. Instead of holding locks across multiple databases, a business transaction is broken down into a series of local transactions. If any step fails, compensating transactions are executed to undo the previous steps."
+  },
+  {
+    "id": "doc10",
+    "title": "Security and Encryption",
+    "content": "Security is paramount. All data at rest is encrypted using AES-256, and data in transit is secured via TLS 1.3. Service-to-service communication requires mutual TLS (mTLS) to ensure identity verification. Secrets and API keys are managed centrally using HashiCorp Vault."
+  }
+]
